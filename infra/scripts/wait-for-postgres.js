@@ -1,19 +1,18 @@
-const { exec } = require("node:child_process")
+const { exec } = require("node:child_process");
 
-function checkPostgres(){
-    process.stdout.write(".");
-    exec ("docker exec postgres-dev pg_isready --host localhost", handleReturn);
+function checkPostgres() {
+  exec("docker exec postgres-dev pg_isready --host localhost", handleReturn);
 
-    function handleReturn(error, stdout) {
+  function handleReturn(error, stdout) {
     if (stdout.search("accepting connections") === -1) {
-        checkPostgres();
-            return;
-        }
-        
-        console.log(" 🟢 Postgres está pronto e aceitando conexões!")
+      process.stdout.write(".");
+      checkPostgres();
+      return;
     }
 
+    console.log("\n🟢 Postgres está pronto e aceitando conexões!\n");
+  }
 }
 
-console.log("\n\n🔴Esperando Postgres aceitar conexães");
+process.stdout.write("\n\n🔴 Aguardando Postgres aceitar conexões");
 checkPostgres();
